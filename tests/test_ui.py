@@ -68,17 +68,22 @@ class TestDisplayLabel:
         display = DisplayLabel()
         qtbot.addWidget(display)
         display.set_value("12345678")
-        # Should have a valid font size set
-        style = display.styleSheet()
-        assert "font-size" in style
+        # Should have a valid font set via QFont
+        font = display.font()
+        assert font.pointSize() > 0
+        # Short text should use larger font (MAX_FONT_SIZE = 48)
+        assert font.pointSize() == 48
 
     def test_display_font_size_for_long_text(self, qtbot):
         """Test font size adjustment for very long text."""
         display = DisplayLabel()
         qtbot.addWidget(display)
         display.set_value("12345678901234567890")
-        style = display.styleSheet()
-        assert "font-size" in style
+        # Long text should use smaller font
+        font = display.font()
+        assert font.pointSize() > 0
+        # 20 chars > 16, so font_size = max(12, 48 - (20-16)*2) = max(12, 40) = 40
+        assert font.pointSize() == 40
 
 
 class TestCalculatorWindow:

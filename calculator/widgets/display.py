@@ -6,6 +6,7 @@ and operation status.
 
 from PyQt6.QtWidgets import QLabel
 from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QFont
 
 
 class DisplayLabel(QLabel):
@@ -38,15 +39,7 @@ class DisplayLabel(QLabel):
         self.setMinimumHeight(60)
         self._current_text = "0"
         # Apply initial style with large font and light text for dark theme
-        self.setStyleSheet(
-            "QLabel {"
-            "    background-color: transparent;"
-            "    color: #f0f0f0;"
-            "    font-weight: bold;"
-            "    padding: 10px;"
-            "    font-size: 48pt;"
-            "}"
-        )
+        self._apply_style(48)
 
     def set_value(self, value: str) -> None:
         """Set the displayed value.
@@ -70,15 +63,7 @@ class DisplayLabel(QLabel):
         else:
             font_size = max(self.MIN_FONT_SIZE, self.MAX_FONT_SIZE - (text_length - 16) * 2)
 
-        self.setStyleSheet(
-            f"QLabel {{ "
-            "    background-color: transparent; "
-            "    color: #f0f0f0; "
-            "    font-weight: bold; "
-            "    padding: 10px; "
-            f"    font-size: {font_size}pt; "
-            "}}"
-        )
+        self._apply_style(font_size)
 
     def clear_display(self) -> None:
         """Clear the display to show '0'."""
@@ -92,12 +77,26 @@ class DisplayLabel(QLabel):
         """
         self._current_text = message
         self.setText(message)
+        self._apply_style(24, color="#ff6b6b")
+
+    def _apply_style(self, font_size: int, color: str = "#f0f0f0") -> None:
+        """Apply stylesheet and font to the display.
+
+        Uses QFont directly instead of CSS font-size to avoid
+        stylesheet parsing warnings.
+
+        Args:
+            font_size: The font size in points.
+            color: The text color.
+        """
         self.setStyleSheet(
             "QLabel {"
             "    background-color: transparent;"
-            "    color: #ff6b6b;"
+            f"    color: {color};"
             "    font-weight: bold;"
             "    padding: 10px;"
-            "    font-size: 24pt;"
             "}"
         )
+        font = QFont("Sans Serif", font_size)
+        font.setBold(True)
+        self.setFont(font)
