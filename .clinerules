@@ -1,0 +1,66 @@
+# Cline Rules for Python Calculator Project
+
+## General
+- Always use Python 3.10+ features when appropriate
+- Follow PEP 8 style guide for Python code
+- Use type hints for all function signatures and variable declarations
+- Write docstrings for all public modules, functions, classes, and methods (Google style)
+- Keep functions small and focused on a single responsibility
+
+## Project Structure
+- Package name: `calculator` (lowercase)
+- Tests in: `tests/` directory
+- Use `pyproject.toml` for all project configuration
+- Use `setuptools` as the build backend
+- Entry point: `calculator.main:main`
+
+## Coding Standards
+- Use 4 spaces for indentation (no tabs)
+- Maximum line length: 100 characters
+- Use f-strings for string formatting
+- Use `pathlib.Path` for file path operations
+- Use `typing` module for complex type hints
+- Prefer `dataclasses` over plain classes for data containers
+- Use `enum.Enum` for named constants
+
+## Testing
+- Use `pytest` as the testing framework
+- Test files must be named `test_*.py`
+- Use fixtures for common test setup
+- Maintain >90% code coverage
+- Separate unit tests (`test_calculator.py`) from UI tests (`test_ui.py`)
+- Use `pytest-qt` for Qt widget testing
+- Mock external dependencies with `unittest.mock`
+
+## Qt6 / PyQt6 Conventions
+- Use PyQt6 (not PySide6) consistently
+- Follow Qt's parent-child ownership model for widgets
+- Use signals and slots for widget communication
+- Use Qt's layout managers (QVBoxLayout, QHBoxLayout, QGridLayout)
+- Set object names on widgets for testing and debugging
+- Use Qt's style sheets for theming (KDE Plasma compatible)
+
+## Naming Conventions
+- Modules: lowercase with underscores
+- Classes: PascalCase
+- Functions/variables: lowercase with underscores
+- Constants: UPPERCASE with underscores
+- Private members: prefix with single underscore
+- Qt signals: use verb phrases (e.g., `result_displayed`, `operation_selected`)
+
+## Dependencies
+- Pin major versions in `pyproject.toml`
+- List testing dependencies in `[project.optional-dependencies]`
+- Use `requirements.txt` for quick installation
+- Document all dependencies in README.md
+
+## Git & Version Control
+- Use conventional commits (feat:, fix:, docs:, test:, chore:)
+- Write meaningful commit messages
+- Keep pull requests focused and small
+
+## Documentation
+- Update README.md when adding features
+- Include usage instructions and examples
+- Document how to run tests
+- Document KDE Plasma integration details
